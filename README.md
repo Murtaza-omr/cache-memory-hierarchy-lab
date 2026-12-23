@@ -1,6 +1,6 @@
 # مختبر الكاش والتسلسل الهرمي للذاكرة | Cache & Memory Hierarchy Lab
 
-**المبرمج مرتضى · Programmer Mortada**
+**المطور مرتضى · Developer Mortada**
 
 أداة هندسة كمبيوتر حقيقية تعمل بالكامل في المتصفح: أدخل عناوين ذاكرة فعلية (Trace) من برنامجك،
 فيحسب المختبر بدقة رياضية سلوك ذاكرتي L1 وL2 بالإعدادات التي تختارها.
@@ -40,4 +40,4 @@ it is not a measurement of your real machine (use hardware counters such as perf
 All computation is local; your addresses never leave your device.
 
 ---
-المبرمج مرتضى · Programmer Mortada
+المطور مرتضى · Developer Mortada

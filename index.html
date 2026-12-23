@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مختبر الكاش والتسلسل الهرمي للذاكرة | Cache & Memory Hierarchy Lab — المبرمج مرتضى</title>
-<meta name="description" content="أداة حقيقية لتحليل ذاكرة الكاش L1/L2: hits/misses، AMAT، تصنيف 3C، من عناوين ذاكرة حقيقية يدخلها المستخدم. Real cache analysis by Programmer Mortada.">
+<title>مختبر الكاش والتسلسل الهرمي للذاكرة | Cache & Memory Hierarchy Lab — المطور مرتضى</title>
+<meta name="description" content="أداة حقيقية لتحليل ذاكرة الكاش L1/L2: hits/misses، AMAT، تصنيف 3C، من عناوين ذاكرة حقيقية يدخلها المستخدم. Real cache analysis by Developer Mortada.">
 <style>
 :root{--bg:#070b16;--panel:rgba(255,255,255,.055);--panel2:rgba(255,255,255,.09);--line:rgba(255,255,255,.13);
 --txt:#eef2ff;--mut:#9aa7c7;--acc:#38e1c6;--acc2:#7c6cff;--acc3:#ffb454;--bad:#ff6b7a;--good:#3ddc97;
@@ -124,7 +124,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  <div>
   <h1><span data-i="title1">مختبر الكاش</span> <span class="grad" data-i="title2">والتسلسل الهرمي للذاكرة</span></h1>
   <p class="sub" data-i="subtitle">أداة هندسة كمبيوتر حقيقية: أدخل عناوين ذاكرة فعلية من برنامجك، وسيحسب المختبر بدقة الـ Hits والـ Misses لذاكرتي L1 وL2، ومتوسط زمن الوصول AMAT، وتصنيف 3C، وتأثير ذلك على CPI — كل رقم محسوب من بياناتك، لا محاكاة وهمية.</p>
-  <div class="credit">المبرمج مرتضى · Programmer Mortada</div>
+  <div class="credit">المطور مرتضى · Developer Mortada</div>
  </div>
  <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-end">
   <button class="langbtn" id="langBtn" aria-label="Language">EN 🌐</button>
@@ -216,7 +216,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  </section>
 </div>
 <footer>
- <span data-i="foot">صُنع بواسطة</span> <b>المبرمج مرتضى · Programmer Mortada</b> —
+ <span data-i="foot">صُنع بواسطة</span> <b>المطور مرتضى · Developer Mortada</b> —
  <span data-i="foot2">كل الحسابات تجري محلياً في متصفحك؛ عناوينك لا تغادر جهازك.</span>
 </footer>
 </div>
@@ -572,8 +572,8 @@ function setLang(l){lang=l;document.documentElement.lang=l;
   if(typeof t()[k]==="string")el.textContent=t()[k];});
  document.querySelectorAll("[data-i-ph]").forEach(el=>el.placeholder=t()[el.getAttribute("data-i-ph")]);
  $("langBtn").textContent=l==="ar"?"EN 🌐":"عربي 🌐";
- document.title=l==="ar"?"مختبر الكاش والتسلسل الهرمي للذاكرة | Cache & Memory Hierarchy Lab — المبرمج مرتضى"
-  :"Cache & Memory Hierarchy Lab | مختبر الكاش — Programmer Mortada";
+ document.title=l==="ar"?"مختبر الكاش والتسلسل الهرمي للذاكرة | Cache & Memory Hierarchy Lab — المطور مرتضى"
+  :"Cache & Memory Hierarchy Lab | مختبر الكاش — Developer Mortada";
  const assocTxt=l==="ar"?["1 — مباشر","2 طرق","4 طرق","8 طرق","16 طريقة","كامل"]:["1 — Direct","2-way","4-way","8-way","16-way","Fully"];
  [...$("assoc").options].forEach((o,i)=>o.textContent=assocTxt[i]);
  const l2Txt=l==="ar"?["2 طرق","4 طرق","8 طرق","16 طريقة","كامل"]:["2-way","4-way","8-way","16-way","Fully"];
@@ -598,13 +598,13 @@ $("snapBtn").onclick=()=>{if(!last)return;
  snaps.push({label:`L1 ${lastCfg.l1KB}KB/${lastCfg.assoc||"Fully"}w/${lastCfg.block}B ${lastCfg.policy} hit${lastCfg.hitT}`+(lastCfg.l2on?` +L2 ${lastCfg.l2KB}KB/${lastCfg.l2assoc||"Fully"}w hit${lastCfg.l2hit}`:"")+` pen${lastCfg.memPen} n=${last.n}`,r:last,cfg:{...lastCfg}});
  renderCmp();logEvent(t().logSnap);};
 $("expJson").onclick=()=>{if(last)download("cache-report.json",
- JSON.stringify({by:"Programmer Mortada / المبرمج مرتضى",config:lastCfg,
+ JSON.stringify({by:"Developer Mortada / المطور مرتضى",config:lastCfg,
    result:{...last,l1:{...last.l1,setAccess:undefined}},
    snapshots:snaps.map(s=>({label:s.label,config:s.cfg,
      result:{...s.r,l1:{...s.r.l1,setAccess:undefined}}}))},null,2),"application/json");};
 $("expCsv").onclick=()=>{if(!last)return;const r=last;
  download("cache-report.csv","metric,value\n"+[
-  ["by","Programmer Mortada"],["l1_kb",lastCfg.l1KB],["block_bytes",lastCfg.block],
+  ["by","Developer Mortada"],["l1_kb",lastCfg.l1KB],["block_bytes",lastCfg.block],
   ["l1_assoc",lastCfg.assoc||"fully"],["policy",lastCfg.policy],["l2_enabled",lastCfg.l2on],
   ["l2_kb",lastCfg.l2on?lastCfg.l2KB:""],["accesses",r.n],["reads",r.reads],["writes",r.writes],
   ["unique_blocks",r.uniqueBlocks],["l1_hits",r.l1.hits],["l1_misses",r.l1.misses],
@@ -638,8 +638,8 @@ function localAnswer(q){
   return ar?"تصنيف 3C: إجباري = أول وصول للبلوك أبداً. سعة = البلوك أُخلي لأن الكاش صغير حتى لو كامل الترابط. تعارض = كان سيصيب لو كامل الترابط لكنه تصادم في مجموعته. نحسبه بذاكرة ظل كاملة الترابط بنفس حجم L1 وسياسته."
            :"The 3C model: compulsory = first-ever touch of a block. Capacity = evicted because the cache is too small even fully-associative. Conflict = would hit fully-associative but collided in its set. We compute it with a same-size fully-associative shadow cache using the same policy.";
  if(has("ما هذا","what is this","شنو المشروع","شنو هذا","explain the app","عن المشروع","about this"))
-  return ar?"هذا مختبر الكاش والتسلسل الهرمي للذاكرة من المبرمج مرتضى: تدخل عناوين ذاكرة حقيقية (Trace) وإعدادات L1/L2، فيحسب بدقة الـ Hits والـ Misses وAMAT وتصنيف 3C وتأثير الذاكرة على CPI. جرّب «مثال جاهز» ثم غيّر الترابطية أو حجم البلوك وقارن."
-           :"This is the Cache & Memory Hierarchy Lab by Programmer Mortada: enter real memory addresses (a trace) plus L1/L2 settings, and it computes exact hits, misses, AMAT, the 3C split, and the CPI impact. Try the sample, then change associativity or block size and compare.";
+  return ar?"هذا مختبر الكاش والتسلسل الهرمي للذاكرة من المطور مرتضى: تدخل عناوين ذاكرة حقيقية (Trace) وإعدادات L1/L2، فيحسب بدقة الـ Hits والـ Misses وAMAT وتصنيف 3C وتأثير الذاكرة على CPI. جرّب «مثال جاهز» ثم غيّر الترابطية أو حجم البلوك وقارن."
+           :"This is the Cache & Memory Hierarchy Lab by Developer Mortada: enter real memory addresses (a trace) plus L1/L2 settings, and it computes exact hits, misses, AMAT, the 3C split, and the CPI impact. Try the sample, then change associativity or block size and compare.";
  if(has("amat","متوسط زمن","average memory"))
   return ar?`AMAT = زمن إصابة L1 + معدل إخفاق L1 × (زمن إصابة L2 + معدل إخفاق L2 × عقوبة RAM).`+(r?` في نتائجك الحالية AMAT = ${fmt(r.amat,2)} دورة، لأن إخفاق L1 هو ${pct(r.l1.missRate)}${r.l2?` وإخفاق L2 هو ${pct(r.l2.missRate)}`:""}.`:"")
            :`AMAT = L1 hit time + L1 miss rate × (L2 hit time + L2 miss rate × RAM penalty).`+(r?` In your current results AMAT = ${fmt(r.amat,2)} cycles, with L1 miss rate ${pct(r.l1.missRate)}${r.l2?` and L2 miss rate ${pct(r.l2.missRate)}`:""}.`:"");
@@ -659,8 +659,8 @@ function localAnswer(q){
   return ar?"١) الصق عناوينك أو ارفع ملف Trace أو ولّد نمطاً. ٢) اضبط حجم L1/L2 والبلوك والترابطية. ٣) اقرأ لوحة التحكم والرسوم وخريطة الحرارة. ٤) احفظ إعدادات وقارنها، ثم صدّر JSON/CSV."
            :"1) Paste addresses, upload a trace, or generate a pattern. 2) Set L1/L2 size, block, associativity. 3) Read the dashboard, charts and heatmap. 4) Save configs to compare, then export JSON/CSV.";
  if(has("من صنع","من طور","who made","who built","المبرمج"))
-  return ar?"صنعني وطوّر هذا المشروع المبرمج مرتضى (Programmer Mortada)، وأنا صابونة AI."
-           :"I and this project were made by Programmer Mortada (المبرمج مرتضى), and I'm Sabouna AI.";
+  return ar?"صنعني وطوّر هذا المشروع المطور مرتضى (Developer Mortada)، وأنا صابونة AI."
+           :"I and this project were made by Developer Mortada (المطور مرتضى), and I'm Sabouna AI.";
  if(has("اسمك","your name","من أنت","who are you"))
   return ar?"أنا صابونة AI 🔴 مساعدك داخل هذا المشروع.":"I'm Sabouna AI 🔴 your assistant inside this project.";
  return null;
